@@ -84,8 +84,8 @@ interface ConstraintLimitDef
 
 interface JointDescriptionDef
 {
-    limits: Array<ConstraintLimitDef>;
-    drives: Array<ConstraintDriveDef>;
+    limits?: Array<ConstraintLimitDef>;
+    drives?: Array<ConstraintDriveDef>;
 }
 
 interface JointDef
@@ -180,10 +180,10 @@ export class KHRPhysicsRigidBodies extends Extension {
         this.physicsJoints = extensionRoot.physicsJoints?.map(jointDef => {
             return this.createJointDescription()
                 .addLimits(
-                    jointDef.limits.map(limit => this.createConstraintLimit().setParameters(limit))
+                    jointDef.limits?.map(limit => this.createConstraintLimit().setParameters(limit)) ?? []
                 )
                 .addDrives(
-                    jointDef.drives.map(drive => this.createConstraintDrive().setParameters(drive))
+                    jointDef.drives?.map(drive => this.createConstraintDrive().setParameters(drive)) ?? []
                 );
         }) ?? [];
     
