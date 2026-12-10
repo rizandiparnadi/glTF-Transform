@@ -9,7 +9,7 @@ interface IBox extends IProperty {
  * An axis-aligned box centered at the origin in local space. See {@link KHRImplicitShapes}.
  * 
  * Properties:
- * - {@link size} - The extents of the box in each axis in local space.
+ * - {@link Box.getSize size} - The extents of the box in each axis in local space.
  */
 export class Box extends ExtensionProperty<IBox> {
     public static EXTENSION_NAME = KHR_IMPLICIT_SHAPES;

@@ -13,9 +13,9 @@ interface ICapsule extends IProperty {
  * aligned along the Y axis in local space. See {@link KHRImplicitShapes}.
  * 
  * Properties:
- * - {@link height} - The distance between the centers of the two capping spheres of capsule.
- * - {@link radiusTop} - The radius of the sphere located at the bottom of the capsule (i.e. the sphere at the half-height along -Y).
- * - {@link radiusBottom} - The radius of the sphere located at the top of the capsule (i.e. the sphere at the half-height along +Y)
+ * - {@link Capsule.getHeight height} - The distance between the centers of the two capping spheres of capsule.
+ * - {@link Capsule.getRadiusTop radiusTop} - The radius of the sphere located at the bottom of the capsule (i.e. the sphere at the half-height along -Y).
+ * - {@link Capsule.getRadiusBottom radiusBottom} - The radius of the sphere located at the top of the capsule (i.e. the sphere at the half-height along +Y)
  */
 export class Capsule extends ExtensionProperty<ICapsule> {
     public static EXTENSION_NAME = KHR_IMPLICIT_SHAPES;

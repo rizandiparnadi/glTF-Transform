@@ -14,9 +14,9 @@ interface ICylinder extends IProperty {
  * See {@link KHRImplicitShapes}.
  * 
  * Properties:
- * - {@link height} - The height of the cylinder, centered along the Y axis.
- * - {@link radiusTop} - The radius of the bottom of the cylinder (the disk located along -Y.)
- * - {@link radiusBottom} - The radius of the top of the cylinder (the disk located along +Y.)
+ * - {@link Cylinder.getHeight height} - The height of the cylinder, centered along the Y axis.
+ * - {@link Cylinder.getRadiusTop radiusTop} - The radius of the bottom of the cylinder (the disk located along -Y.)
+ * - {@link Cylinder.getRadiusBottom radiusBottom} - The radius of the top of the cylinder (the disk located along +Y.)
  */
 export class Cylinder extends ExtensionProperty<ICylinder> {
     public static EXTENSION_NAME = KHR_IMPLICIT_SHAPES;

@@ -13,9 +13,9 @@ interface IPlane extends IProperty {
  * may be double or single-sided. See {@link KHRImplicitShapes}.
  * 
  * Properties:
- * - {@link doubleSided} - Specifies whether the plane is double sided.
- * - {@link sizeX} - The extents along the X axis in local space. If not provided, this dimension should be considered infinite.
- * - {@link sizeZ} - The extents along the Z axis in local space. If not provided, this dimension should be considered infinite.
+ * - {@link Plane.getDoubleSided doubleSided} - Specifies whether the plane is double sided.
+ * - {@link Plane.getSizeX sizeX} - The extents along the X axis in local space. If not provided, this dimension should be considered infinite.
+ * - {@link Plane.getSizeZ sizeZ} - The extents along the Z axis in local space. If not provided, this dimension should be considered infinite.
  */
 export class Plane extends ExtensionProperty<IPlane> {
     public static EXTENSION_NAME = KHR_IMPLICIT_SHAPES;

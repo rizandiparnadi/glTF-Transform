@@ -9,7 +9,7 @@ interface ISphere extends IProperty {
  * A sphere centered at the origin in local space. See {@link KHRImplicitShapes}.
  * 
  * Properties:
- * - {@link radius} - The radius of the sphere.
+ * - {@link Sphere.getRadius radius} - The radius of the sphere.
  */
 export class Sphere extends ExtensionProperty<ISphere> {
     public static EXTENSION_NAME = KHR_IMPLICIT_SHAPES;
