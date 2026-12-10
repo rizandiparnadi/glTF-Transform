@@ -8,8 +8,15 @@ interface ICylinder extends IProperty {
 }
 
 /**
- * A cylinder centered at the origin and aligned along the Y axis in local space, with potentially different radii at each end.
- * A cone is a special case of cylinder when one of the radii is zero. See {@link KHRImplicitShapes}.
+ * A cylinder centered at the origin and aligned along the Y axis in
+ * local space, with potentially different radii at each end. A cone
+ * is a special case of cylinder when one of the radii is zero.
+ * See {@link KHRImplicitShapes}.
+ * 
+ * Properties:
+ * - {@link height} - The height of the cylinder, centered along the Y axis.
+ * - {@link radiusTop} - The radius of the bottom of the cylinder (the disk located along -Y.)
+ * - {@link radiusBottom} - The radius of the top of the cylinder (the disk located along +Y.)
  */
 export class Cylinder extends ExtensionProperty<ICylinder> {
     public static EXTENSION_NAME = KHR_IMPLICIT_SHAPES;

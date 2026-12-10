@@ -1,7 +1,7 @@
 import { Extension, Node, ReaderContext, WriterContext, type vec3, type vec4, } from '@gltf-transform/core';
 import { KHR_PHYSICS_RIGID_BODIES } from '../constants.js';
 import { KHRImplicitShapes } from '../khr-implicit-shapes/implicit-shapes.js';
-import { Box, Capsule, Cylinder, Sphere } from '../khr-implicit-shapes/index.js';
+import { Box, Capsule, Cylinder, Plane, Sphere } from '../khr-implicit-shapes/index.js';
 import { Collider } from './collider.js';
 import { ConstraintDrive } from './constraint-drive.js';
 import { ConstraintLimit, type Axis } from './constraint-limit.js';
@@ -161,6 +161,7 @@ export class KHRPhysicsRigidBodies extends Extension {
         return this.physicsJoints;
     }
 
+    /** @hidden */
     public read(context: ReaderContext): this {
         const jsonDoc = context.jsonDoc;
 
@@ -230,7 +231,7 @@ export class KHRPhysicsRigidBodies extends Extension {
                 const shapeIndex = geometryDef.shape;
                 const nodeIndex = geometryDef.node;
                 let geometry: Geometry | null = null;
-                let shape: Sphere | Box | Capsule | Cylinder | null = null;
+                let shape: Plane | Sphere | Box | Cylinder | Capsule | null = null;
                 let node: Node | null = null;
     
                 if (shapeIndex !== undefined) shape = implicitShapesExtension.getShape(shapeIndex);
@@ -263,6 +264,7 @@ export class KHRPhysicsRigidBodies extends Extension {
         return this;
     }
 
+    /** @hidden */
     public write(context: WriterContext): this {
         const jsonDoc = context.jsonDoc;
 

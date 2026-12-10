@@ -2,11 +2,11 @@ import { ExtensionProperty, Node, PropertyType, type IProperty, type Nullable } 
 import { KHR_PHYSICS_RIGID_BODIES } from '../constants.js';
 
 // TODO: How to import from @gltf-transform/extensions package properly instead of relative import?
-import { Box, Capsule, Cylinder, Sphere } from '../khr-implicit-shapes/index.js';
+import { Box, Capsule, Cylinder, Plane, Sphere } from '../khr-implicit-shapes/index.js';
 
 // TODO: shape and node are optional
 interface IGeometry extends IProperty {
-    shape: Box | Sphere | Capsule | Cylinder | Node;
+    shape: Plane | Sphere | Box | Cylinder | Capsule | Node;
 }
 
 /**
@@ -35,7 +35,7 @@ export class Geometry extends ExtensionProperty<IGeometry> {
      * Box, Sphere, Capsule, Cylinder are implicit shapes.
      * Node is a convex hull.
     */
-    public getShape(): Box | Sphere | Capsule | Cylinder | Node | null {
+    public getShape(): Plane | Sphere | Box | Cylinder | Capsule | Node | null {
         return this.getRef('shape');
     }
 
@@ -44,7 +44,7 @@ export class Geometry extends ExtensionProperty<IGeometry> {
      * Box, Sphere, Capsule, Cylinder are implicit shapes.
      * Node is a convex hull.
     */
-    public setShape(shape: Box | Sphere | Capsule | Cylinder | Node | null): this {
+    public setShape(shape: Plane | Sphere | Box | Cylinder | Capsule | Node | null): this {
         return this.setRef('shape', shape);
     }
 

@@ -8,7 +8,14 @@ interface ICapsule extends IProperty {
 }
 
 /**
- * A capsule (cylinder with hemispherical ends) centered at the origin and defined by two "capping" spheres with potentially different radii, aligned along the Y axis in local space. See {@link KHRImplicitShapes}.
+ * A capsule (cylinder with hemispherical ends) centered at the origin
+ * and defined by two "capping" spheres with potentially different radii,
+ * aligned along the Y axis in local space. See {@link KHRImplicitShapes}.
+ * 
+ * Properties:
+ * - {@link height} - The distance between the centers of the two capping spheres of capsule.
+ * - {@link radiusTop} - The radius of the sphere located at the bottom of the capsule (i.e. the sphere at the half-height along -Y).
+ * - {@link radiusBottom} - The radius of the sphere located at the top of the capsule (i.e. the sphere at the half-height along +Y)
  */
 export class Capsule extends ExtensionProperty<ICapsule> {
     public static EXTENSION_NAME = KHR_IMPLICIT_SHAPES;

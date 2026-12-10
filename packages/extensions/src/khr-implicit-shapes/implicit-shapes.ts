@@ -1,11 +1,18 @@
 import { Extension, ReaderContext, WriterContext, type vec3 } from '@gltf-transform/core';
 import { KHR_IMPLICIT_SHAPES } from '../constants.js';
-import { Box } from './box.js';
-import { Capsule } from './capsule.js';
-import { Cylinder } from './cylinder.js';
+import { Plane } from './plane.js';
 import { Sphere } from './sphere.js';
+import { Box } from './box.js';
+import { Cylinder } from './cylinder.js';
+import { Capsule } from './capsule.js';
 
 const NAME = KHR_IMPLICIT_SHAPES;
+
+interface PlaneDef {
+    doubleSided: boolean;
+    sizeX: number;
+    sizeZ: number;
+}
 
 interface SphereDef {
     radius: number;
@@ -28,7 +35,8 @@ interface CapsuleDef {
 }
 
 interface ShapeDef {
-    type: 'sphere' | 'box' | 'capsule' | 'cylinder';
+    type: 'plane' | 'sphere' | 'box' | 'cylinder' | 'capsule';
+    plane?: PlaneDef;
     sphere?: SphereDef
     box?: BoxDef;
     capsule?: CapsuleDef;
@@ -47,15 +55,24 @@ interface ImplicitShapesDef {
  * should specify the behavior of these types. 
  * 
  * Properties:
- * - {@link Box} - Defines an axis-aligned box centered at the origin in local space.
- * - {@link Sphere} - Defines a sphere centered at the origin in local space.
- * - {@link Capsule} - A capsule (cylinder with hemispherical ends) centered at the origin and defined by two "capping" spheres with potentially different radii, aligned along the Y axis in local space.
+ * - {@link Plane} - A plane centered at the origin in local space, with normal along the +Y axis in local space, optionally with finite extents and may be double or single-sided.
+ * - {@link Sphere} - A sphere centered at the origin in local space.
+ * - {@link Box} - An axis-aligned box centered at the origin in local space.
  * - {@link Cylinder} - A cylinder centered at the origin and aligned along the Y axis in local space, with potentially different radii at each end. A cone is a special case of cylinder when one of the radii is zero.
+ * - {@link Capsule} - A capsule (cylinder with hemispherical ends) centered at the origin and defined by two "capping" spheres with potentially different radii, aligned along the Y axis in local space.
+ * 
+ * TODO: Example.
  */
 export class KHRImplicitShapes extends Extension {
     public static readonly EXTENSION_NAME = NAME;
     public readonly extensionName = NAME;
-    private readonly shapes: Array<Sphere | Box | Capsule | Cylinder> = [];
+    private readonly shapes: Array<Plane | Sphere | Box | Cylinder | Capsule> = [];
+
+    public createPlane(): Plane {
+        const plane = new Plane(this.document.getGraph());
+        this.shapes.push(plane);
+        return plane;
+    }
 
     public createSphere(): Sphere {
         const sphere = new Sphere(this.document.getGraph());
@@ -69,25 +86,25 @@ export class KHRImplicitShapes extends Extension {
         return box;
     }
 
-    public createCapsule(): Capsule {
-        const capsule = new Capsule(this.document.getGraph());
-        this.shapes.push(capsule);
-        return capsule;
-    }
-
     public createCylinder(): Cylinder {
         const cylinder = new Cylinder(this.document.getGraph());
         this.shapes.push(cylinder);
         return cylinder;
     }
 
+    public createCapsule(): Capsule {
+        const capsule = new Capsule(this.document.getGraph());
+        this.shapes.push(capsule);
+        return capsule;
+    }
+
     /** Returns the shape object at the given index in this extension. */
-    public getShape(index: number): Sphere | Box | Capsule | Cylinder | null {
+    public getShape(index: number): Plane | Sphere | Box | Cylinder | Capsule | null {
         return this.shapes[index] ?? null;
     }
 
     /** Returns the index of the shape object in this extension. */
-    public getShapeIndex(shape: Sphere | Box | Capsule | Cylinder): number | undefined {
+    public getShapeIndex(shape: Plane | Sphere | Box | Cylinder | Capsule): number | undefined {
         let index = this.shapes.indexOf(shape);
         if (index == -1)
             return undefined;
@@ -96,7 +113,7 @@ export class KHRImplicitShapes extends Extension {
     }
 
     /** Removes the shape from the list of shapes in this extension. */
-    public deleteShape(shape: Sphere | Box | Capsule | Cylinder) {
+    public deleteShape(shape: Plane | Sphere | Box | Cylinder | Capsule) {
         let index = this.shapes.indexOf(shape);
         while (index != -1) {
             this.shapes.splice(index, 1);
@@ -105,10 +122,11 @@ export class KHRImplicitShapes extends Extension {
     }
 
     /** Returns a readonly array of all shapes in this extension. */
-    public getShapes(): ReadonlyArray<Sphere | Box | Capsule | Cylinder> {
+    public getShapes(): ReadonlyArray<Plane | Sphere | Box | Cylinder | Capsule> {
         return this.shapes;
     }
 
+    /** @hidden */
     public read(context: ReaderContext): this {
         const jsonDoc = context.jsonDoc;
 
@@ -116,12 +134,17 @@ export class KHRImplicitShapes extends Extension {
 
 		const rootDef = jsonDoc.json.extensions[NAME] as ImplicitShapesDef;
 		const shapeDefs = rootDef.shapes || ([] as ShapeDef[]);
-		const shapes = shapeDefs.map((shapeDef) => {
-            let shape: Sphere | Box | Cylinder | Capsule;
+		shapeDefs.forEach((shapeDef) => {
+            let shape: Plane | Sphere | Box | Cylinder | Capsule;
             switch(shapeDef.type) {
+                case 'plane':
+                    shape = this.createPlane()
+                        .setDoubleSided(shapeDef.plane!.doubleSided)
+                        .setSizeX(shapeDef.plane!.sizeX)
+                        .setSizeZ(shapeDef.plane!.sizeZ);
+                    break;
                 case 'sphere':
                     shape = this.createSphere()
-                        // NOTE: This assumes "sphere" property is always defined when "type" is "sphere", but do we need to actually check?
                         .setRadius(shapeDef.sphere!.radius);
                     break;
                 case 'box': 
@@ -148,6 +171,7 @@ export class KHRImplicitShapes extends Extension {
 		return this;
     }
 
+    /** @hidden */
     public write(context: WriterContext): this {
         const jsonDoc = context.jsonDoc;
 
@@ -163,9 +187,10 @@ export class KHRImplicitShapes extends Extension {
 }
 
 /** Converts a TS-side shape ExtensionProperty into the appropriate GLTF Json object. */
-function shapeToJson(shape: Sphere | Box | Capsule | Cylinder): ShapeDef {
+function shapeToJson(shape: Plane | Sphere | Box | Cylinder | Capsule): ShapeDef {
     return {
         type: shape.getType(),
+        plane: (shape instanceof Plane) ? { doubleSided: shape.getDoubleSided(), sizeX: shape.getSizeX(), sizeZ: shape.getSizeZ() } : undefined,
         sphere: (shape instanceof Sphere) ? { radius: shape.getRadius() } : undefined,
         box: (shape instanceof Box) ? { size: shape.getSize() } : undefined,
         capsule: (shape instanceof Capsule) ? { height: shape.getHeight(), radiusTop: shape.getRadiusTop(), radiusBottom: shape.getRadiusBottom() } : undefined,
