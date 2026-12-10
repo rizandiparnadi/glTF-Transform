@@ -48,6 +48,9 @@ interface ImplicitShapesDef {
 	shapes: ShapeDef[];
 }
 
+/** Represents one of the possible implicit shapes (Plane, Sphere, Box, Cylinder, Capsule). */
+export type ImplicitShape = Plane | Sphere | Box | Cylinder | Capsule;
+
 /**
  * [`KHR_implicit_shapes`](https://github.com/eoineoineoin/glTF_Physics/tree/master/extensions/2.0/Khronos/KHR_implicit_shapes).
  * This extension adds data definitions for implicit shapes. This extension does not mandate any particular behaviour for these
@@ -66,7 +69,7 @@ interface ImplicitShapesDef {
 export class KHRImplicitShapes extends Extension {
     public static readonly EXTENSION_NAME = NAME;
     public readonly extensionName = NAME;
-    private readonly shapes: Array<Plane | Sphere | Box | Cylinder | Capsule> = [];
+    private readonly shapes: Array<ImplicitShape> = [];
 
     public createPlane(): Plane {
         const plane = new Plane(this.document.getGraph());
@@ -99,12 +102,12 @@ export class KHRImplicitShapes extends Extension {
     }
 
     /** Returns the shape object at the given index in this extension. */
-    public getShape(index: number): Plane | Sphere | Box | Cylinder | Capsule | null {
+    public getShape(index: number): ImplicitShape | null {
         return this.shapes[index] ?? null;
     }
 
     /** Returns the index of the shape object in this extension. */
-    public getShapeIndex(shape: Plane | Sphere | Box | Cylinder | Capsule): number | undefined {
+    public getShapeIndex(shape: ImplicitShape): number | undefined {
         let index = this.shapes.indexOf(shape);
         if (index == -1)
             return undefined;
@@ -113,7 +116,7 @@ export class KHRImplicitShapes extends Extension {
     }
 
     /** Removes the shape from the list of shapes in this extension. */
-    public deleteShape(shape: Plane | Sphere | Box | Cylinder | Capsule) {
+    public deleteShape(shape: ImplicitShape) {
         let index = this.shapes.indexOf(shape);
         while (index != -1) {
             this.shapes.splice(index, 1);
@@ -122,7 +125,7 @@ export class KHRImplicitShapes extends Extension {
     }
 
     /** Returns a readonly array of all shapes in this extension. */
-    public getShapes(): ReadonlyArray<Plane | Sphere | Box | Cylinder | Capsule> {
+    public getShapes(): ReadonlyArray<ImplicitShape> {
         return this.shapes;
     }
 
@@ -135,7 +138,7 @@ export class KHRImplicitShapes extends Extension {
 		const rootDef = jsonDoc.json.extensions[NAME] as ImplicitShapesDef;
 		const shapeDefs = rootDef.shapes || ([] as ShapeDef[]);
 		shapeDefs.forEach((shapeDef) => {
-            let shape: Plane | Sphere | Box | Cylinder | Capsule;
+            let shape: ImplicitShape;
             switch(shapeDef.type) {
                 case 'plane':
                     shape = this.createPlane()
@@ -187,7 +190,7 @@ export class KHRImplicitShapes extends Extension {
 }
 
 /** Converts a TS-side shape ExtensionProperty into the appropriate GLTF Json object. */
-function shapeToJson(shape: Plane | Sphere | Box | Cylinder | Capsule): ShapeDef {
+function shapeToJson(shape: ImplicitShape): ShapeDef {
     return {
         type: shape.getType(),
         plane: (shape instanceof Plane) ? { doubleSided: shape.getDoubleSided(), sizeX: shape.getSizeX(), sizeZ: shape.getSizeZ() } : undefined,

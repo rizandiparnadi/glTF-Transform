@@ -1,7 +1,7 @@
 import { Extension, Node, ReaderContext, WriterContext, type vec3, type vec4, } from '@gltf-transform/core';
 import { KHR_PHYSICS_RIGID_BODIES } from '../constants.js';
 import { KHRImplicitShapes } from '../khr-implicit-shapes/implicit-shapes.js';
-import { Box, Capsule, Cylinder, Plane, Sphere } from '../khr-implicit-shapes/index.js';
+import type { ImplicitShape } from '../khr-implicit-shapes/index.js';
 import { Collider } from './collider.js';
 import { ConstraintDrive } from './constraint-drive.js';
 import { ConstraintLimit, type Axis } from './constraint-limit.js';
@@ -231,7 +231,7 @@ export class KHRPhysicsRigidBodies extends Extension {
                 const shapeIndex = geometryDef.shape;
                 const nodeIndex = geometryDef.node;
                 let geometry: Geometry | null = null;
-                let shape: Plane | Sphere | Box | Cylinder | Capsule | null = null;
+                let shape: ImplicitShape | null = null;
                 let node: Node | null = null;
     
                 if (shapeIndex !== undefined) shape = implicitShapesExtension.getShape(shapeIndex);
