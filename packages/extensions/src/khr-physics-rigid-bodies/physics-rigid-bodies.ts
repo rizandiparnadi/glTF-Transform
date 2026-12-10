@@ -153,6 +153,14 @@ export class KHRPhysicsRigidBodies extends Extension {
         return new ConstraintDrive(this.document.getGraph());
     }
 
+    public listPhysicsMaterials(): PhysicsMaterial[] {
+        return this.physicsMaterials;
+    }
+
+    public listPhysicsJoints(): JointDescription[] {
+        return this.physicsJoints;
+    }
+
     public read(context: ReaderContext): this {
         const jsonDoc = context.jsonDoc;
 
