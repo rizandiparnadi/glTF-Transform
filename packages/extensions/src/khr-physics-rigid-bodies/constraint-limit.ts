@@ -42,45 +42,63 @@ export class ConstraintLimit extends ExtensionProperty<IConstraintLimit> {
         });
     }
 
+    /** The minimum allowed relative distance/angle. */
     public getMin(): number | null {
         return this.get('min');
     }
+
+    /** The minimum allowed relative distance/angle. */
     public setMin(min: number | null): this {
         return this.set('min', min);
     }
 
+    /** The maximum allowed relative distance/angle. */
     public getMax(): number | null {
         return this.get('max');
     }
+
+    /** The maximum allowed relative distance/angle. */
     public setMax(max: number | null): this {
         return this.set('max', max);
     }
 
+    /** Optional softness of the limits when beyond the limits. */
     public getStiffness(): number {
         return this.get('stiffness');
     }
+
+    /** Optional softness of the limits when beyond the limits. */
     public setStiffness(stiffness: number): this {
         return this.set('stiffness', stiffness);
     }
 
+    /** Optional spring damping applied when beyond the limits. */
     public getDamping(): number {
         return this.get('damping');
     }
+
+    /** Optional spring damping applied when beyond the limits. */
     public setDamping(damping: number): this {
         return this.set('damping', damping);
     }
 
-    public getLinearAxes(): number[] {
+    /** The linear axes to constrain (0=X, 1=Y, 2=Z). */
+    public getLinearAxes(): Axis[] {
         return this.get('linearAxes');
     }
-    public setLinearAxes(axes: number[]): this {
+
+    /** The linear axes to constrain (0=X, 1=Y, 2=Z). */
+    public setLinearAxes(axes: Axis[]): this {
         return this.set('linearAxes', axes);
     }
 
-    public getAngularAxes(): number[] {
+    /** The angular axes to constrain (0=X, 1=Y, 2=Z). */
+    public getAngularAxes(): Axis[] {
         return this.get('angularAxes');
     }
-    public setAngularAxes(axes: number[]): this {
+
+    /** The angular axes to constrain (0=X, 1=Y, 2=Z). */
+    public setAngularAxes(axes: Axis[]): this {
         return this.set('angularAxes', axes);
     }
 
